@@ -1,4 +1,4 @@
-package co.edu.unal.reto10
+package co.edu.unal.reto11
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -19,7 +19,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MaterialTheme(colorScheme = if (isSystemInDarkTheme()) Oscuro else Claro) {
-                MultasScreen()
+                ChatScreen()
             }
         }
     }

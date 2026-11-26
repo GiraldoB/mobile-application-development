@@ -1,20 +1,28 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
 }
 
 android {
-    namespace = "co.edu.unal.reto10"
+    namespace = "co.edu.unal.reto11"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "co.edu.unal.reto10"
+        applicationId = "co.edu.unal.reto11"
         minSdk = 24
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
+
+        // La clave se lee de local.properties (no versionado): GROQ_API_KEY=...
+        val locales = Properties().apply {
+            rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
+        }
+        buildConfigField("String", "GROQ_API_KEY", "\"${locales.getProperty("GROQ_API_KEY", "")}\"")
     }
 
     buildTypes {
@@ -30,6 +38,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
