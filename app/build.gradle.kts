@@ -6,23 +6,24 @@ plugins {
 }
 
 android {
-    namespace = "co.edu.unal.reto11"
+    namespace = "co.edu.unal.reto12"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "co.edu.unal.reto11"
+        applicationId = "co.edu.unal.reto12"
         minSdk = 24
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
 
-        // La clave se lee de local.properties (no versionado): GROQ_API_KEY=...
+        // Credenciales de la OAuth App de GitHub, leídas de local.properties (no versionado).
         val locales = Properties().apply {
             rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
         }
-        buildConfigField("String", "GROQ_API_KEY", "\"${locales.getProperty("GROQ_API_KEY", "")}\"")
+        buildConfigField("String", "GITHUB_CLIENT_ID", "\"${locales.getProperty("GITHUB_CLIENT_ID", "")}\"")
+        buildConfigField("String", "GITHUB_CLIENT_SECRET", "\"${locales.getProperty("GITHUB_CLIENT_SECRET", "")}\"")
     }
 
     buildTypes {
